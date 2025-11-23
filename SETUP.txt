@@ -1,0 +1,85 @@
+================================================================================
+  ML-ASSISTED ADDITIVE MANUFACTURING METASTRUCTURES - QUICK SETUP GUIDE
+================================================================================
+
+PREREQUISITES:
+- Python 3.8 or higher must be installed
+- Download from: https://www.python.org/downloads/
+- During installation, check "Add Python to PATH"
+
+================================================================================
+STEP-BY-STEP INSTALLATION (Copy commands one by one)
+================================================================================
+
+1. Extract the ZIP file to a folder
+
+2. Open Command Prompt or PowerShell in the project folder
+
+3. Create virtual environment:
+   python -m venv venv
+
+4. Activate virtual environment:
+   Windows CMD:  venv\Scripts\activate
+   PowerShell:   venv\Scripts\Activate.ps1
+   Mac/Linux:    source venv/bin/activate
+
+5. Install dependencies:
+   pip install -r requirements.txt
+
+6. Generate dataset:
+   python generate_dataset.py
+
+7. Train the model:
+   python train_model.py
+
+8. Start the server:
+   python app.py
+   OR
+   start.bat
+
+9. Open browser and go to: http://localhost:5000
+
+================================================================================
+COMPLETE COMMAND LIST (Windows - Copy all at once)
+================================================================================
+
+python -m venv venv
+venv\Scripts\activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python generate_dataset.py
+python train_model.py
+python app.py
+
+================================================================================
+AFTER FIRST SETUP - DAILY USE
+================================================================================
+
+Just run:
+start.bat
+
+OR
+
+venv\Scripts\activate
+python app.py
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Problem: "python is not recognized"
+Fix: Reinstall Python and check "Add Python to PATH"
+
+Problem: "ModuleNotFoundError"
+Fix: Make sure virtual environment is activated (you should see (venv) in prompt)
+
+Problem: "Model files not found"
+Fix: Run: python train_model.py
+
+Problem: Port 5000 already in use
+Fix: Close other applications or change port in app.py
+
+================================================================================
+For detailed instructions, see INSTALLATION.md
+================================================================================
+
