@@ -23,7 +23,13 @@ REM Check if venv exists, if not create it
 if not exist "venv\Scripts\python.exe" (
     echo Virtual environment not found. Creating...
     python -m venv venv
-    echo Installing dependencies...
+)
+
+REM Ensure dependencies are installed even if venv already exists
+venv\Scripts\python.exe -c "import flask, numpy, pandas, sklearn" >nul 2>&1
+if errorlevel 1 (
+    echo Installing or repairing dependencies...
+    echo Using: pip install -r requirements.txt
     venv\Scripts\python.exe -m pip install --upgrade pip
     venv\Scripts\python.exe -m pip install -r requirements.txt
 )

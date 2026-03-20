@@ -2,11 +2,11 @@
 Flask Backend Server for Additive Manufacturing Metastructures Prediction
 """
 
-from flask import Flask, render_template, request, jsonify
-import pickle
 import os
-import numpy as np
+import pickle
+
 import pandas as pd
+from flask import Flask, jsonify, render_template, request
 
 app = Flask(__name__)
 
@@ -25,8 +25,16 @@ with open(model_path, 'rb') as f:
 with open(encoder_path, 'rb') as f:
     label_encoder = pickle.load(f)
 
+# Use single-process prediction for better compatibility on restricted Windows setups.
+if hasattr(model, 'n_jobs'):
+    model.n_jobs = 1
+
 # Define valid materials
 VALID_MATERIALS = ['PLA', 'ABS', 'Resin', 'Nylon', 'Steel']
+
+DEFAULT_HOST = os.environ.get('FLASK_HOST', '127.0.0.1')
+DEFAULT_PORT = int(os.environ.get('FLASK_PORT', '5000'))
+DEBUG_MODE = os.environ.get('FLASK_DEBUG', '').lower() in {'1', 'true', 'yes', 'on'}
 
 @app.route('/')
 def index():
@@ -94,6 +102,7 @@ def predict():
 
 if __name__ == '__main__':
     print("Starting Flask server...")
-    print("Make sure you have trained the model first by running: python train_model.py")
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    print(f"Open: http://{DEFAULT_HOST}:{DEFAULT_PORT}")
+    print("Use http://, not https://")
+    app.run(debug=DEBUG_MODE, host=DEFAULT_HOST, port=DEFAULT_PORT)
 

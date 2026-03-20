@@ -23,11 +23,16 @@ if (-not (Test-Path "model\label_encoder.pkl")) {
 if (-not (Test-Path "venv\Scripts\python.exe")) {
     Write-Host "Virtual environment not found. Creating..." -ForegroundColor Yellow
     python -m venv venv
-    Write-Host "Installing dependencies..." -ForegroundColor Yellow
+}
+
+# Ensure dependencies are installed even if venv already exists
+& "venv\Scripts\python.exe" -c "import flask, numpy, pandas, sklearn" 2>$null
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "Installing or repairing dependencies..." -ForegroundColor Yellow
+    Write-Host "Using: pip install -r requirements.txt" -ForegroundColor Cyan
     & "venv\Scripts\python.exe" -m pip install --upgrade pip
     & "venv\Scripts\python.exe" -m pip install -r requirements.txt
 }
-
 Write-Host "Starting Flask server..." -ForegroundColor Green
 Write-Host ""
 Write-Host "Server will be available at: http://localhost:5000" -ForegroundColor Cyan

@@ -7,6 +7,8 @@ import os
 import sys
 import subprocess
 
+REQUIRED_IMPORTS = ['flask', 'numpy', 'pandas', 'sklearn']
+
 def check_model_files():
     """Check if model files exist"""
     model_path = 'model/model.pkl'
@@ -25,17 +27,32 @@ def check_model_files():
     return True
 
 def check_and_setup_venv():
-    """Check if venv exists, create and install dependencies if needed"""
+    """Check if venv exists, create it if needed, and ensure dependencies are installed"""
     venv_python = 'venv/Scripts/python.exe' if sys.platform == 'win32' else 'venv/bin/python'
-    
+
     if not os.path.exists(venv_python):
         print("Virtual environment not found. Creating...")
         subprocess.run([sys.executable, '-m', 'venv', 'venv'], check=True)
-        
-        print("Installing dependencies...")
+
+    try:
+        subprocess.run(
+            [venv_python, '-c', f'import {", ".join(REQUIRED_IMPORTS)}'],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL
+        )
+    except subprocess.CalledProcessError:
+        print("Installing or repairing dependencies...")
+        print("Using: pip install -r requirements.txt")
         subprocess.run([venv_python, '-m', 'pip', 'install', '--upgrade', 'pip'], check=True)
-        subprocess.run([venv_python, '-m', 'pip', 'install', '-r', 'requirements.txt'], check=True)
-    
+        try:
+            subprocess.run([venv_python, '-m', 'pip', 'install', '-r', 'requirements.txt'], check=True)
+        except subprocess.CalledProcessError:
+            print("\n[ERROR] Dependency installation failed.")
+            print("If you're using Python 3.13+, make sure requirements.txt contains Python 3.13-compatible versions.")
+            print("Manual command: venv\\Scripts\\python.exe -m pip install -r requirements.txt")
+            raise
+
     return venv_python
 
 def main():
@@ -54,7 +71,8 @@ def main():
     
     print("Starting Flask server...")
     print()
-    print("Server will be available at: http://localhost:5000")
+    print("Server will be available at: http://127.0.0.1:5000")
+    print("Use http://, not https://")
     print("Press CTRL+C to stop the server")
     print()
     

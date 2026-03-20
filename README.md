@@ -146,6 +146,8 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
+Running plain `pip install` without `-r requirements.txt` will fail because `pip` needs a package name or a requirements file.
+
 ### Step 4: Generate Dataset
 
 ```bash
@@ -279,6 +281,15 @@ Make sure your virtual environment is activated and all dependencies are install
 ```bash
 pip install -r requirements.txt
 ```
+
+### Python 3.13 on Windows
+If you use Python 3.13, older `numpy`, `pandas`, and `scikit-learn` pins may try to build from source and fail with compiler errors. This project's `requirements.txt` now uses Python 3.13-compatible versions, so reinstalling with:
+
+```bash
+pip install -r requirements.txt
+```
+
+should fix that issue.
 
 ---
 
